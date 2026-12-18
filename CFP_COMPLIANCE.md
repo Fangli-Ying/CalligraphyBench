@@ -1,0 +1,29 @@
+# CFP compliance map (WWW '27 Resource Track)
+
+Every requirement in the resource-track call maps to a place in this artifact.
+
+| CFP requirement | Where |
+|---|---|
+| context, motivation, value and contributions | `README.md` §1; paper §1-2 |
+| explicit descriptions of real-world use cases for intended target users | `README.md` §4 (three user groups); paper §3.1 |
+| stable access link | GitHub repo (in `README.md` §2); Zenodo DOI added at camera-ready |
+| explicit open-source or open-data licence statement | `DOCUMENTATION/LICENSE.md`; `ACCESS_AND_LICENSE.md`; `README.md` §3 |
+| comprehensive supporting documentation | `DOCUMENTATION/` (datasheet, data index, codebook, data statement, original instrument) |
+| full access to the intact dataset for independent verification | `DATA/` — corpus, annotations, scores, results, derived features |
+| data quality, novelty, annotation accuracy | `DOCUMENTATION/DATASHEET.md`; `DATA/results/ac1_ci.csv`; the 80+80 reliability probes in `DATA/annotations/` |
+| experimental reproducibility | `CODE/code/eval_axes.py` + `DATA/derived/`; reproduces Table 1 byte-for-byte in seconds (verified) |
+| ethics: provenance, privacy, licence, bias, misuse | `DOCUMENTATION/DATASHEET.md` (Ethics); paper §6; `ACCESS_AND_LICENSE.md` |
+| maintenance feasibility and sustainability | `README.md` §6 (versioning, roadmap, checksums, archival DOI) |
+| practical usability | `DOCUMENTATION/DATA_INDEX.md`, `CODE/` scripts, `DATA/annotations/labels_wide.csv` (one row per character) |
+| 4-page single PDF including references | `PAPER/CalligraphyBench.pdf` (4 pages) and `PAPER/main.tex` |
+| non-anonymous submission, single-blind review | author block in `PAPER/main.tex` |
+| presentation and poster | no additional material in the artifact |
+
+## Known gaps (stated rather than implied)
+
+- The corpus is 19.2% annotated; the rest carries model scores only.
+- The upstream licence is non-commercial; commercial type foundries are not users.
+- The 80+80 reliability probes give AC1 intervals of about +-0.15; Ending has no AC1.
+- No downstream generation evidence is claimed (a pilot is documented in `original_zh/生成实验记录.md`).
+- A web demo and a submission leaderboard are hosted separately from this artifact
+  (GitHub Pages); they are not part of the archive.

@@ -1,0 +1,26 @@
+# Access, licence and reviewer instructions
+
+## Stable access
+
+GitHub: https://github.com/TimeScavenger0/calligraphy-benchmark
+Zenodo DOI: inserted at camera-ready. The tree in this artifact is exactly what will be archived.
+
+## For reviewers
+
+Everything needed to verify the claims is here and requires no download:
+
+- annotation accuracy and coverage: `DATA/annotations/labels_master.csv` + `DOCUMENTATION/书法笔法属性标注规范.docx`
+- reliability: `DATA/results/ac1_ci.csv` and the double-labelled probes in `DATA/annotations/`
+- reproducibility: `CODE/code/eval_axes.py` regenerates Table 1 in seconds; precomputed features are in `DATA/derived/`
+- novelty relative to HCSU / MCCD: `DOCUMENTATION/DATASHEET.md`, section "why this is not another calligraphy dataset"
+
+## Licence statement
+
+Data: CC BY-NC 4.0. Code: MIT. The images are derived from HCSU and redistributed under the upstream terms;
+commercial use requires separate permission from the upstream rights holder.
+
+## Ethics
+
+See `DOCUMENTATION/DATASHEET.md` and Section 6 of the paper: provenance and licence, redistribution scope,
+human subjects (none), bias (canonical literati corpus), misuse (attribution of works, forgery), and the
+non-commercial limitation.
