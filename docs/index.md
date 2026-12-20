@@ -1,8 +1,4 @@
 ```
----
-usemathjax: true
----
-
 # CalligraphyBench
 > A Benchmark for Learning Chinese Calligraphy Style Attributes
 > **WWW '27 Companion — Resource Track**
@@ -10,13 +6,13 @@ usemathjax: true
 **Authors**: Yihai Sun, Aoxiang Zhou, Fangli Ying
 **Affiliation**: East China University of Science and Technology
 
-Project Page: https://fangli‑ying.github.io/CalligraphyBench
-GitHub Repository: https://github.com/Fangli‑Ying/CalligraphyBench
+Project Page: https://fangli-ying.github.io/CalligraphyBench
+GitHub Repository: https://github.com/Fangli-Ying/CalligraphyBench
 
 ## Abstract
-Chinese calligraphy style is commonly described using domain‑specific vocabulary, yet these descriptive terms remain subjective and lack validated measurement criteria. Existing calligraphy datasets either provide coarse style annotations at the collection level or record provenance metadata rather than fine‑grained brushwork and structural attributes.
+Chinese calligraphy style is commonly described using domain-specific vocabulary, yet these descriptive terms remain subjective and lack validated measurement criteria. Existing calligraphy datasets either provide coarse style annotations at the collection level or record provenance metadata rather than fine-grained brushwork and structural attributes.
 
-We introduce **CalligraphyBench**, a benchmark for evaluating whether qualitative calligraphy style terms can be reliably and validly recovered directly from ink imagery. Starting from the HCSU corpus of 6,818 character images, we derive ten widely‑used style attributes covering brushwork and character structure and collect per‑character annotations over **1,312 samples (4,761 judgements)**.
+We introduce **CalligraphyBench**, a benchmark for evaluating whether qualitative calligraphy style terms can be reliably and validly recovered directly from ink imagery. Starting from the HCSU corpus of 6,818 character images, we derive ten widely-used style attributes covering brushwork and character structure and collect per-character annotations over **1,312 samples (4,761 judgements)**.
 
 We assess each attribute along a three‑stage measurement chain:
 1. Inter‑annotator reliability (Gwet's AC1 with bootstrap CI)
@@ -34,7 +30,7 @@ Key finding: **strong negative correlation between human annotation agreement an
 > Figure 1: (a) annotated positive / negative character examples for each attribute. (b) Scatter plot showing inversion between annotator agreement (AC1) and within‑script AUC.
 
 ## Dataset Overview
-Source images are sampled from **HCSU corpus (CC BY‑NC 4.0)**, native resolution $256\times256$, median stroke width ~11 px.
+Source images are sampled from **HCSU corpus (CC BY‑NC 4.0)**, native resolution $256\times256$, median stroke width ~11 px.
 
 Scripts covered: running, cursive, standard, clerical, seal.
 
@@ -92,14 +88,14 @@ All artifacts are hosted in this GitHub repository, archived with Zenodo DOI (**
 - Released annotated 1,312 character crops
 - Evaluation code: `code/eval_axes.py` — reproduce the measurability‑map table purely with NumPy.
 
-> ⚠️ Important note: **We do NOT mirror the full upstream HCSU corpus**. Only our annotated 1312 character crops are redistributed. Original HCSU follows CC‑BY‑NC‑4.0.
+> ⚠️ Important note: **We do NOT mirror the full upstream HCSU corpus**. Only our annotated 1312 character crops are redistributed. Original HCSU follows CC BY‑NC 4.0.
 
 ## Licenses
 - Dataset, annotations, annotation instrument document: **CC BY‑NC 4.0** (inherited from HCSU corpus).
 - Evaluation source‑code: **MIT License**.
 
-<a rel="license" href="https://creativecommons.org/licenses/by‑nc/4.0/">
-<img alt="Creative Commons License" style="border‑width:0" src="https://i.creativecommons.org/l/by‑nc/4.0/80x15.png" />
+<a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/4.0/80x15.png" />
 </a>
 
 > This resource is for **non‑commercial research purposes only**. Commercial type‑foundry usage is excluded.
@@ -120,4 +116,5 @@ All artifacts are hosted in this GitHub repository, archived with Zenodo DOI (**
   location={Dublin, Ireland},
   doi={TODO ACM DOI}
 }
+
 ```
