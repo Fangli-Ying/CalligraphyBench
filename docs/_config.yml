@@ -1,9 +1,7 @@
-
 title: CalligraphyBench
-description: A Benchmark for Learning Chinese Calligraphy Style Attributes | WWW '27 Companion Resource Track
-show_downloads: true
-theme: cayman
+description: A Benchmark for Learning Chinese Calligraphy Style Attributes
+theme: jekyll-theme-cayman
 show_downloads: false
-# 开启数学公式渲染支持 $...$ $$...$$
+lang: en
 kramdown:
   math_engine: mathjax
