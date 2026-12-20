@@ -3,5 +3,3 @@ description: A Benchmark for Learning Chinese Calligraphy Style Attributes
 show_downloads: false
 theme: jekyll-theme-cayman
 lang: en
-kramdown:
-  math_engine: mathjax
