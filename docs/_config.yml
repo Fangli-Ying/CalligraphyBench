@@ -2,8 +2,7 @@ theme: cayman
 title: CalligraphyBench
 description: A Benchmark for Learning Chinese Calligraphy Style Attributes | WWW '27 Companion Resource Track
 show_downloads: true
-github:
-  repository_url: https://fangli-ying.github.io/CalligraphyBench/
+
 # 开启数学公式渲染支持 $...$ $$...$$
 kramdown:
   math_engine: mathjax
