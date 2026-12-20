@@ -1,4 +1,4 @@
-theme: cayman
+theme: jekyll-theme-cayman
 title: CalligraphyBench
 description: A Reliability‑Gated Benchmark for Which Chinese Calligraphy Style Terms Are Computable
 show_downloads: true
