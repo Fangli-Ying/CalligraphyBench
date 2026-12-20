@@ -1,7 +1,9 @@
-theme: jekyll-theme-cayman
+theme: cayman
 title: CalligraphyBench
-description: A Reliability‑Gated Benchmark for Which Chinese Calligraphy Style Terms Are Computable
+description: A Benchmark for Learning Chinese Calligraphy Style Attributes | WWW '27 Companion Resource Track
 show_downloads: true
 github:
-  is_project_page: true
-  repository_url: https://fangli-ying.github.io/CalligraphyBench
+  repository_url: https://github.com/Fangli-Ying/CalligraphyBench
+# 开启数学公式渲染支持 $...$ $$...$$
+kramdown:
+  math_engine: mathjax
