@@ -11,7 +11,7 @@ resource reports whether a term can be used as a label at all: whether two train
 on it, whether the judgement tracks the character rather than its script, and whether it is
 recoverable from the image.
 
-This resource asks that question and answers it on the same characters for eight terms.
+This resource asks that question for ten terms; eight enter the AUC evaluation, while Form is directly measured and Staccato was retired.
 
 ## Composition
 
@@ -24,9 +24,9 @@ This resource asks that question and answers it on the same characters for eight
 | Split | 5,296 / 715 / 807 characters | calligrapher-isolated: 39 / 5 / 5 calligraphers |
 | Reliability probes | 80 + 80 characters | blind re-annotation by the same reader; independent annotation by a second reader |
 
-Terms (nine axes, of which eight are evaluated): Turn (square/round), Weight (heavy/light),
+Terms (ten annotation targets; eight enter AUC evaluation): Turn (square/round), Weight (heavy/light),
 Linkage (connected/broken), Density (compact/sparse), Exposure (concealed/exposed), Tilt
-(slanted/upright), Spread (outward/inward), Ending (pointed/returned), Form (direct measurement),
+(slanted/upright), Spread (outward/inward), Ending (pointed/returned), Form (converted to direct measurement),
 and Staccato (retired).
 
 ## Collection process

@@ -2,8 +2,8 @@
 
 ## Stable access
 
-GitHub: https://github.com/TimeScavenger0/calligraphy-benchmark
-Zenodo DOI: inserted at camera-ready. The tree in this artifact is exactly what will be archived.
+GitHub: https://github.com/Fangli-Ying/CalligraphyBench
+Zenodo DOI: [10.5281/zenodo.25406430](https://doi.org/10.5281/zenodo.25406430). The tree in this artifact is exactly what will be archived.
 
 ## For reviewers
 

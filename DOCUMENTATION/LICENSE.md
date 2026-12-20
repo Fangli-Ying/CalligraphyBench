@@ -1,35 +1,35 @@
-# 许可与使用条款
+# License and Terms of Use
 
-## 一、图像原始版权
+## 1. Copyright in the Original Images
 
-本数据集使用的字形图像来自 HCSU（复旦大学书法数据集），原始版权归原作者所有，原始数据以 CC BY-NC 4.0 协议发布。
+The glyph images used by this dataset originate from HCSU. Copyright in the original data remains with its original authors, and the upstream data are released under the Creative Commons Attribution–NonCommercial 4.0 International License (CC BY-NC 4.0).
 
-本项目**不再分发原始图像**。分发的内容限于：由图像计算得到的特征数值、人工标注、以及本项目的派生分析结果。
+Subject to the upstream attribution and non-commercial terms, this project redistributes the derived glyph crops in `DATA/corpus/` under CC BY-NC 4.0. The complete release contains the corpus; an incremental update package may omit unchanged image files because it contains only files changed relative to the preceding release.
 
-## 二、本项目派生内容的许可
+## 2. License for Derivative Materials Produced by This Project
 
-以下内容由本项目创作，以 **CC BY-NC 4.0** 发布：
+The following materials were created by this project and are released under **CC BY-NC 4.0**:
 
-- 逐字九轴标注（220 字）
-- 笔画级标注（220 字）
-- 全库风格分值（6,818 条）
-- 标注判据文档、验证结果、数据卡
+- per-character annotations for nine axes (220 characters);
+- stroke-level annotations (220 characters);
+- library-wide style scores (6,818 records);
+- annotation-guideline documents, validation results, and datasheets.
 
-选择与原始数据相同的协议，是为避免与上游条款冲突。使用者须署名、非商业使用、不得额外施加限制。
+The same license as the upstream data was selected to avoid conflicts with the upstream terms. Users must provide attribution, use the materials only for non-commercial purposes, and not impose additional restrictions.
 
-## 三、引用的义务
+## 3. Attribution Obligations
 
-使用本数据集时，应同时引用：
+Any use of this dataset should cite both:
 
-1. HCSU 原始数据集（其论文与发布页）
-2. 本项目的数据卡与判据文档
+1. the original HCSU dataset, including its paper and release page; and
+2. this project's datasheet and annotation-guideline documents.
 
-仅引用本项目、不引用原始数据来源，视为不当使用。
+Citing only this project without acknowledging the original data source is considered inappropriate use.
 
-## 四、免责
+## 4. Disclaimer
 
-标注为人工判断的产物，已报告的信度仅覆盖文档中列明的那几条轴与那批样本。对于未测信度的轴，使用者不应假定其可靠。本项目不对基于本数据集的任何模型性能作保证。
+Annotations are products of human judgement. Reported reliability applies only to the axes and samples explicitly covered in the documentation. Users should not assume that axes without reported reliability are reliable. This project makes no guarantee regarding the performance of any model trained or evaluated on this dataset.
 
-## 五、联系方式
+## 5. Contact
 
-数据问题、标注争议、希望增补的轴，请通过项目仓库提出。
+For data questions, annotation disputes, or requests to add new axes, please open an issue in the project repository.

@@ -8,6 +8,12 @@ Licence: CC BY-NC 4.0 for data, MIT for code. See LICENSE.md.
 
 ---
 
+## End-to-end overview
+
+![CalligraphyBench end-to-end pipeline](DOCUMENTATION/figures/calligraphybench_pipeline_overview.png)
+
+The figure follows one held-out unseen-calligrapher crop through the released annotation, feature, model-score, and evaluation tables. Feature values are machine-extracted descriptors; in particular, stroke count and component count should be interpreted as image-processing proxies rather than philological stroke counts.
+
 ## 1. What this artifact contains
 
 | Path | Contents |
@@ -23,9 +29,10 @@ Licence: CC BY-NC 4.0 for data, MIT for code. See LICENSE.md.
 | `DATA/results/ac1_ci.csv` | inter-annotator agreement (Gwet's AC1) with bootstrap intervals |
 | `DATA/results/script_composition.csv` | per-term script composition and eta-squared |
 | `DATA/derived/` | precomputed features used by the evaluation, so Table 1 can be regenerated without the upstream corpus |
-| `DOCUMENTATION/` | English datasheet, data index, codebook, data statement; `original_zh/` holds the Chinese originals and the annotator instrument (docx) |
-| `CODE/` | evaluation, agreement, annotation tooling |
-| `PAPER/` | manuscript sources and compiled PDFs |
+| `DOCUMENTATION/` | English datasheet, data index, codebook, data statement, README figures, and translated historical project documentation; `original_zh/` retains its historical path and contains the annotator instrument (docx) |
+| `CODE/` | evaluation, agreement, annotation, and demo-generation tooling |
+| `demo/` | bilingual character/crop browser with embedded released scores and relative links to `DATA/corpus/`; serve the artifact root or open the page after extraction |
+| `PAPER/` | LaTeX source, bibliography, figure, and the verified submitted PDF |
 
 ---
 
@@ -33,8 +40,8 @@ CFP compliance map: see `CFP_COMPLIANCE.md`.
 
 ## 2. Access
 
-- Repository (stable): https://github.com/TimeScavenger0/calligraphy-benchmark
-- Archival copy with a DOI: Zenodo release (DOI inserted on camera-ready; this artifact is the exact tree that will be archived)
+- Repository (stable): https://github.com/Fangli-Ying/CalligraphyBench
+- Archival copy with a DOI: Zenodo release, [10.5281/zenodo.25406430](https://doi.org/10.5281/zenodo.25406430); this artifact is the exact tree that will be archived
 - No registration, no request form, no credentialing: the full dataset is in `DATA/`.
 
 ## 3. Licence
@@ -50,7 +57,7 @@ A commercial deployment needs a differently licensed base corpus or permission f
 
 1. **Research and archival pipelines** needing per-character style constraints rather than a work-level description:
    the map in Table 1 tells which terms may be used as cross-script conditioning knobs (Weight, Density, Spread),
-   which only as context inside a known script (Linkage, Turn, Tilt), and which should not be used as labels at all (Exposure).
+   which only as context inside a known script (Linkage, Turn, Tilt), and which remains weak under controlled evaluation (Exposure).
 2. **Cultural-heritage archives** indexing by brushwork, not only by calligrapher and date.
 3. **Dataset builders** who need a reliability report before reusing style labels.
 
@@ -69,7 +76,8 @@ cd CODE
 $env:DATA_DIR="..\DATA\annotations"; $env:DERIVED_DIR="..\DATA\derived"; python code\eval_axes.py
 ```
 
-The output should match `DATA/results/eval_axes.csv` byte for byte.
+The script writes `eval_axes.csv` into `DATA_DIR`; its rows and rounded values match
+`DATA/results/eval_axes.csv`.
 
 ## 6. Three things a re-user must know
 

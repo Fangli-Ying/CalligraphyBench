@@ -15,7 +15,7 @@ All CSV files are UTF-8 with a BOM; the first row is the header. Rows x columns 
 | stroke_level_220.csv | 220 x 7 | one record per character: most prominent stroke and its attribute |
 | relabel_blind_80.csv | 80 x 6 | blind re-annotation of 80 characters by the same reader |
 | axes_labels.csv | 544 x 6 | original batch: Turn, Weight, Linkage |
-| axes_labels6.csv | 496 x 6 | original batch: Density, Exposure |
+| axes_labels6.csv | 496 x 6 | original batch: Density, Staccato, Exposure |
 | form_labels.csv | 496 x 7 | original batch: Form, Tilt, Spread |
 | end_axis_346.csv | 346 x 4 | original batch: Ending |
 | expansion_labels_400.csv | 400 x 6 | active-learning expansion batch |
@@ -28,7 +28,7 @@ Original batch files are kept for audit; for modelling use labels_master.csv.
 
 | File | Shape | Contents |
 |---|---|---|
-| predicted_scores_6818_v10.csv | 6,818 x 34 | recommended: per-character probability for nine axes, with 状态 (available/undecided) and 置信度 |
+| predicted_scores_6818_v10.csv | 6,818 x 34 | recommended: per-character probability for nine axes, with `<axis>状态` status columns (`可用` = available; `未定` = undecided) and `<axis>置信度` confidence columns; the Chinese column suffixes are retained for schema compatibility |
 | predicted_scores_6818_v9.csv | 6,818 x 34 | archived linear-probe scores |
 
 A blank / missing row in the annotation tables means **not annotated**, not negative. A value 1 is

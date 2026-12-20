@@ -1,162 +1,169 @@
-# 数据卡（Datasheet）
+# Datasheet
 
-## 一、动机
+## 1. Motivation
 
-书法评论里的风格词（"方折""厚重""藏锋"）长期只存在于专家叙述中，无法逐字核对。已有公开数据集（如 HCSU）的标签是目录级的：一个"书家-书体"目录下九十张图共用一句描述，无法用于逐字监督。
+Style terms in Chinese calligraphy criticism—such as “square turn,” “heavy brushwork,” and “concealed tip”—have long existed only in expert narrative and cannot be checked character by character. Existing public resources such as HCSU provide directory-level labels: approximately 90 images under one calligrapher–script directory share a single expert description, which cannot support per-character supervision.
 
-本数据集要回答两个问题：这些词能不能被逐字判断？判断能不能被机器复现？
+This dataset asks two questions: Can these terms be judged at the character level, and can those judgements be reproduced by a machine?
 
-## 二、构成
+## 2. Composition
 
-| 内容 | 规模 | 说明 |
-|---|---|---|
-| 逐字标注·折转/轻重/连绵 | 544 字 | `axes_labels.csv` |
-| 逐字标注·疏密/藏露 | 496 字 | `axes_labels6.csv` |
-| 逐字标注·字形/欹正/收放 | 496 字 | `form_labels.csv` |
-| 收笔标注 | 346 字 | `end_axis_346.csv`，正例（出锋）60 张 |
-| 笔画级标注 | 220 字 | 每字一条：笔序号、类型、突出点 |
-| 盲测重标 | 80 字 | 隐去书家书体、打乱顺序 |
-| 标注者间标注 | 80 字 × 11 条轴 | 两人独立标注同一批 |
-| 主动学习扩充 | 400 条 | `expansion_labels_400.csv`，三轮，按书体均分 |
-| 第四轮修订 | 252 条 | 楷/隶 欹正重标 172、盲测 20、定向补样 藏露 60 |
-| 人工标注主表 | **4,761 条 / 1,312 图** | `labels_master.csv`，八轴逐条带 `source` 与 `split` |
-| 深度伪标签 | 已验证无效 | 10,977 对留存于 `out/`，**未纳入交付**（val −0.030 / test −0.006） |
-| 全库风格分值 | 6,818 条 | **v10 为 MobileNetV3-small 版（推荐）**；v9 为线性探针版。均附状态与置信度 |
-| 层级表 | 6,818 行 | `full_library_hierarchy.csv`，朝代→书家→书体→逐字九轴 + 来源 + 置信度 |
+| Content | Scale | Description |
+|---|---:|---|
+| Per-character annotations: Turn / Weight / Linkage | 544 characters | `axes_labels.csv` |
+| Per-character annotations: Density / Exposure | 496 characters | `axes_labels6.csv` |
+| Per-character annotations: Form / Tilt / Spread | 496 characters | `form_labels.csv` |
+| Ending annotations | 346 characters | `end_axis_346.csv`; 60 positive examples of pointed endings |
+| Stroke-level annotations | 220 characters | One record per character: stroke index, type, and most prominent point |
+| Blind relabelling | 80 characters | Calligrapher and script hidden; order randomized |
+| Inter-annotator annotations | 80 characters × 11 axes | Two readers independently annotated the same batch |
+| Active-learning expansion | 400 records | `expansion_labels_400.csv`; three rounds balanced by script |
+| Fourth-round revision | 252 records | 172 Tilt re-annotations in standard and clerical scripts, 20 blind checks, and 60 targeted Exposure additions |
+| Master human-annotation table | **4,761 records / 1,312 images** | `labels_master.csv`; each axis-level record includes `source` and `split` |
+| Deep pseudo-labels | Verified as ineffective | 10,977 pairs retained under `out/`; **not included in the release** (val −0.030 / test −0.006) |
+| Library-wide style scores | 6,818 records | **v10 is the MobileNetV3-small version and is recommended**; v9 is the linear-probe version. Both include status and confidence. |
+| Hierarchy table | 6,818 rows | `full_library_hierarchy.csv`: dynasty → calligrapher → script → nine per-character axes, with source and confidence |
 
-九轴：折转、轻重、连绵、疏密、收放、欹正、藏露、字形、收笔。
+The nine axes are Turn, Weight, Linkage, Density, Spread, Tilt, Exposure, Form, and Ending.
 
-四个 `*_labels*.csv` 是最初分批标注的原始记录（544 / 496 / 496 / 346 条），保留只为留痕。做建模请用 `labels_master.csv`，它是合并、去重、补齐 `y` 与 `split` 之后的长表；两者不要混用。`form_labels.csv` 中另有一列 `zhonggong`（中宫），早期作为独立轴标注，后因与疏密高度相关（+0.31 至 +0.67）已合并进疏密，保留该列仅为留痕，**不属于九轴**。
+The four `*_labels*.csv` files are the original records from the initial annotation batches (544 / 496 / 496 / 346 records) and are retained for audit. For modelling, use `labels_master.csv`, the long table obtained after merging, deduplicating, and completing `y` and `split`; do not mix the two sources. The `zhonggong` (central palace) column in `form_labels.csv` was initially annotated as an independent axis. It was later merged into Density because it was strongly correlated with Density within each of the five scripts (+0.31 to +0.67). The column is retained only for audit and is **not one of the nine axes**.
 
-"顿挫"曾作为第十条轴，经三轮标注、两次判据修订后两人一致性仍极低，已降级为描述性字段：标注保留在原始文件里，但不进入任何量化统计。早期文档记的 AC1 .448 无法从留存的配对数据复现；按同一轮双标配对重算为 .300（原始一致 65.0%，kappa .303），校准后重标那一轮为 .050。
+Staccato was initially treated as a tenth axis. After three annotation rounds and two revisions of the annotation criteria, inter-annotator agreement remained very low and it did not correlate with measurable thickness variation. It was therefore downgraded to a descriptive field: its annotations remain in the original files but do not enter any quantitative analysis. The AC1 value of .448 reported in earlier documentation cannot be reproduced from the retained paired data. Recomputation from paired records in the same round gives .300 (raw agreement 65.0%, kappa .303); the recalibrated re-annotation round gives .050.
 
-四个原始文件与各轮扩充的并集为 **1,312 张图 / 4,761 条轴标注**，其中八轴齐全 256 张、只标 1 轴 651 张。各轴样本量差异大（收笔仅 365 条），因此任何训练都必须逐轴取各自子集并做掩码，不能内连接。
+The union of the four original files and all expansion rounds contains **1,312 images and 4,761 axis annotations**. Of these, 256 characters have all eight evaluated axes and 651 have only one axis. Sample sizes differ substantially across axes (Ending has only 365 records in the earlier count), so training must use an axis-specific subset and mask. An inner join across axes is invalid.
 
-## 三、采集与标注过程
+## 3. Collection and Annotation Process
 
-图像取自 HCSU，未做二次裁切，保持 256×256 原始尺寸。
+Images were taken from HCSU without secondary cropping and retain their native 256×256 size.
 
-标注由一人完成，判据见 `docs/书法笔法属性标注规范.docx`。标注时隐去书家与书体，逐字独立判断，答完一张自动进入下一张，每张约两秒。
+Annotation was performed by one reader using the criteria in `DOCUMENTATION/original_zh/书法笔法属性标注规范.docx`. The calligrapher and script were hidden during annotation. Each character was judged independently, and the interface advanced automatically after a choice; each item took approximately two seconds.
 
-信度检验分两种：同一人在不知书家书体、顺序打乱后重标 80 张（可重复性）；另一个人独立标注同一批 80 张（可传达性）。
+Reliability was assessed in two ways. The same reader re-annotated 80 images after calligrapher and script were hidden and the order randomized, measuring repeatability. A second reader independently annotated the same 80 images, measuring communicability of the criteria.
 
-2026-12-09 追加一次**存在性盲测**：在楷书、隶书各抽 10 张从未标注过的清晰图，隐去书家与书体后重新判断欹正。结果楷书 4 张、隶书 2 张判为欹侧，0 张难辨；而原标注中楷书 88 张、隶书 84 张**全部**判为平正，且命中样本所属书家在原标注里各有 5–7 张、同样全判平正。据此确认该轴在楷/隶 存在系统性标注偏差（早期判据把书体先验当成了逐字判断），已对 172 张全部重标。
+On 2026-12-09, an additional **existence blind test** was conducted. Ten previously unannotated, clearly legible images were sampled from each of standard and clerical scripts; calligrapher and script were hidden before Tilt was judged again. Four standard-script and two clerical-script characters were judged slanted, with none marked indistinguishable. In the original annotations, however, all 88 standard-script and 84 clerical-script characters had been judged upright. The calligraphers represented in the sampled images each had 5–7 original labels, all upright. This confirmed a systematic annotation bias for Tilt in standard and clerical scripts: the early criteria allowed script-level priors to substitute for character-level judgement. All 172 affected images were re-annotated.
 
-## 四、预处理与特征
+## 4. Preprocessing and Features
 
-每张图经 Otsu 二值化后计算二十个几何特征（笔画宽度、连通域、骨架、墨量、倾角等）与 512 维方向梯度直方图；另用预训练 ResNet18 提取 512 维深度特征。
+Each image was Otsu-binarized and represented by 20 geometric descriptors (stroke width, connected components, skeleton, ink mass, inclination, and related quantities) plus a 512-dimensional histogram of oriented gradients. A pretrained ResNet18 was additionally used to extract 512-dimensional deep features.
 
-分值为 32 维信息瓶颈方案（各轴均值为分类器输出，反映正例占比，**跨轴比绝对值无意义，只比同轴内相对高低**）：预训练 ResNet18 的局部裁块表示（3×3 网格池化）经 PCA 降至 32 维，再作线性探针。降维同时降低了书体泄漏并提升了书体内可测性。
+The released scores use a 32-dimensional information-bottleneck representation. Axis means are classifier outputs and reflect positive-class prevalence; **absolute scores should not be compared across axes—only relative values within an axis are meaningful**. Local crop representations from a pretrained ResNet18 (pooled over a 3×3 grid) were reduced to 32 dimensions by PCA and then used with a linear probe. Dimensionality reduction reduced script leakage and improved within-script measurability.
 
-## 五、推荐用途
+## 5. Recommended Uses
 
-**可放心使用（书体内验证稳定）：**
+**Stable within-script use:**
 
-- 轻重：书体内 0.798（留一书家 0.911）
-- 疏密：书体内 0.715（留一书家 0.822）
+- Weight: within-script AUC 0.798 (leave-one-calligrapher-out AUC 0.911).
+- Density: within-script AUC 0.715 (leave-one-calligrapher-out AUC 0.822).
 
-**中等，可用但不精确：**
+**Moderate axes: usable but less precise:**
 
-- 收放 0.693、连绵 0.694、欹正 0.622、折转 0.618（书体内）
-- 收放是九轴里书体依赖最小的中档轴（留一书体 0.724）
-- 连绵**仅限书体内**；留一书体只有 0.519
+- Spread 0.693, Linkage 0.694, Tilt 0.622, and Turn 0.618 (within-script AUC).
+- Spread has the smallest script dependence among the moderate axes (leave-one-script-out AUC 0.724).
+- Linkage is **restricted to within-script use**. This paragraph reports the v0.9 protocol (4,381 records), under which leave-one-script-out AUC was 0.519; the final 4,761-record table (n=758) gives 0.546.
 
-**仅作参考：**
+**Reference only:**
 
-- 藏露 0.582。书体内藏锋占比 89% / 74% / 70% / 99% / 100%，分数主要反映书体身份。
-- 收笔 0.596，只覆盖 365 条，且受源图分辨率限制（见第七节第 8 条）。
-- 连绵、藏露、欹正 的**跨书体数字一律标"不可用"**：留一书体分别为 0.519 / 0.709 / 0.553，接近随机的两轴不应跨书体引用。
+- Exposure 0.582. Within-script concealed-tip prevalence was 89% / 74% / 70% / 99% / 100%, so scores primarily encode script identity.
+- Ending 0.596, covering only 365 records and limited by source-image resolution (see item 8 in Section 7).
+- Cross-script values for Linkage, Exposure, and Tilt should **all be marked unavailable**. Under v0.9, leave-one-script-out AUC was 0.519 / 0.709 / 0.553; in the final 4,761-record evaluation the corresponding values are 0.546 / 0.721 / 0.539 (see paper Table 1). Axes near chance should not be cited across scripts.
 
-**深度学习基线（v0.9 更新）**：**降低容量反而更强**。MobileNetV3-small（0.98 M 可训参数）在人工标签上 val 0.809 / test_unseen **0.813**（同配置重复三次为 0.813 / 0.822 / 0.825，均值 0.820），优于 32 维线性探针的 0.793，也明显优于 ResNet18 解冻 layer4 的 0.782；ShuffleNetV2-x0.5（0.44 M）0.807、自定义 4 层小 CNN（1.2 M）0.810。三个轻量主干全部在 test 上超过线性探针，方向一致，**说明瓶颈是模型容量与小样本的不匹配，不是深度模型本身**。当前推荐基线为 MobileNetV3-small。
+**Deep-learning baseline (v0.9 update): lower capacity performed better.** MobileNetV3-small (0.98 M trainable parameters) achieved val AUC 0.809 and `test_unseen` AUC **0.813** on human labels (three repeated runs: 0.813 / 0.822 / 0.825; mean 0.820), outperforming the 32-dimensional linear probe at 0.793 and ResNet18 with `layer4` unfrozen at 0.782. ShuffleNetV2-x0.5 (0.44 M) reached 0.807, and a custom four-layer CNN (1.2 M) reached 0.810. All three lightweight backbones improved test performance over the probe in a consistent direction, indicating a mismatch between model capacity and small sample size rather than an inherent failure of deep models. MobileNetV3-small is the current recommended baseline.
 
-自训练（混入线性探针经 Platt 校准后 >0.95 的高置信伪标签）test 仅 +0.009、val 为 0.000，且疏密 −0.087、藏露 −0.041 出现回落，**不成立，不并入交付**。
+Self-training with high-confidence pseudo-labels (linear-probe probabilities above 0.95 after Platt calibration) improved test AUC by only 0.009 and validation AUC by 0.000. Density decreased by 0.087 and Exposure by 0.041. The approach was therefore rejected and excluded from the release.
 
-**为什么改用轻量主干（实验历程）**：在同一套书家隔离划分上做了四级容量梯度对比——32 维线性探针 test 0.793、ResNet18 解冻 layer4（约 8.4 M 可训参数）0.782、ShuffleNetV2-x0.5（0.44 M）0.807、MobileNetV3-small（0.98 M）0.825、自定义 4 层小 CNN（1.2 M）0.810。规律很明确：在 810 张训练图、每个书家动辄 90 张的条件下，参数量一旦超过约 1 M，网络就开始记忆书家身份而不是笔画形态——ResNet18 的 val 最低点出现在第 2 个 epoch，此后全是过拟合。改用 0.44–1.2 M 的轻量主干后，三个模型在 test_unseen 上全部反超线性探针（+0.014 至 +0.032）。**结论：轻量深度学习在小样本书法字形分类中优于线性探针与大模型。** 另做了一组**冻结浅层**的对照（只训主干最后 40% 的 stage，可训参数 0.82 M）：val 0.740 / test 0.811，低于全参数训练的 0.801 / 0.822——**冻结浅层不成立**，起作用的是总容量本身，不是冻结策略。
+**Why lightweight backbones were adopted (experimental record).** Four capacity levels were compared on the same calligrapher-isolated split: the 32-dimensional linear probe reached test AUC 0.793; ResNet18 with `layer4` unfrozen (approximately 8.4 M trainable parameters) reached 0.782; ShuffleNetV2-x0.5 (0.44 M) reached 0.807; MobileNetV3-small (0.98 M) reached 0.825; and the custom four-layer CNN (1.2 M) reached 0.810. Once the parameter count exceeded approximately 1 M with only 810 training images and up to roughly 90 images per calligrapher, the network tended to memorize calligrapher identity rather than stroke morphology. ResNet18 reached its lowest validation loss at epoch 2 and then overfit. With 0.44–1.2 M backbones, all three models exceeded the linear probe on `test_unseen` by 0.014–0.032. The conclusion is that lightweight deep learning is superior to both the linear probe and the larger model in this small-sample character-classification setting. A controlled shallow-freezing experiment (training only the final 40% of backbone stages; 0.82 M trainable parameters) reached val AUC 0.740 / test AUC 0.811, below full-parameter training at 0.801 / 0.822. Freezing shallow layers was therefore not beneficial; total effective capacity, rather than the freezing strategy alone, explains the result.
 
-**说明**：以上为 32 维信息瓶颈下的结果。全维表示下这些数字会低 0.05 至 0.15，因为高维中含有大量书体专属方向。
+These results use the 32-dimensional bottleneck representation. Under the full-dimensional representation, scores were 0.05–0.15 lower because high-dimensional features contain many script-specific directions.
 
-**另有研究价值：**
+**Additional research value:**
 
-- 标注者一致性数据（Gwet AC1 从 0.448 到 0.848）可用于研究「哪些风格词可被稳定传达」
-- 口径对照实验（混排 vs 按书体分组）可用于研究标注方法学
+- Inter-annotator agreement data (Gwet AC1 from 0.448 to 0.848) support research on which style terms can be communicated reliably.
+- Controlled comparisons of interleaved and script-grouped annotation workflows support annotation-methodology research.
 
-## 六、不推荐的用途
+## 6. Uses Not Recommended
 
-- 不得用于训练以还原具体书家笔迹为目的的模型
-- 不得把"顿挫"标签用于量化分析
-- 不得把未报告信度的轴当作可靠标签
-- 不得把伪标签当人工标签引用（`source=pseudo` 必须随行保留）
-- 不得在分书体的结论上使用 220 字这一批（多数格子正例不足）
+The data must not be used to train models intended to reproduce the handwriting of a specific calligrapher.
 
-## 七、已知偏差与局限
+Staccato labels must not be used for quantitative analysis.
 
-1. **书体混杂**。折转的正例率在五个书体中为 87%、66%、40%、10%、0%，藏露为 89%、74%、70%、99%、100%。这两条轴在语料层面就与书体强绑定。低维瓶颈可缓解但不能消除，书体内验证仍只有 0.58 至 0.62。
-2. **覆盖率**。人工标注 1,312 / 6,818 ≈ **19.2%**，其中八轴齐全 256 张。全库其余 85% 的分值来自模型预测，不可当人工标签引用。
-3. **扩充带来的权衡**。均衡抽样显著提升了连绵（0.575 → 0.694）与收放（0.623 → 0.693），但代价是连绵的跨书体能力下降（留一书体 0.667 → 0.519）。补书体内变异会让模型更依赖书体专属线索，这是同一枚硬币的两面。
-4. **口径**。已通过 48 张的对照实验确认：混排与分组两种口径对折转影响极小（AC1 0.907），对轻重较大（0.586），且篆书例外（连绵十张翻五张）。扩量沿用混排口径。
-5. **字形口径**。三分类中"方整"被当作兜底项，两人一致率仅 61.3%，该轴标签可信度低，现改用墨迹轮廓的连续宽高比。
-6. **笔画级**。"长""方折"与测量吻合度高；"粗""细"验证不过（29% 与 17%），不应进入量化统计。
-7. **欹正的书体污染**。原标注中楷书 88 张、隶书 84 张全判平正；盲测 20 张判出楷 4、隶 2 为欹侧。重标后该轴整体由 0.660 降至 0.622，降幅全部来自"楷书格子首次可测（0.547）"，原有行书 0.717、草书 0.603 未变。留一书体 0.553 接近随机，说明旧分数有相当部分来自"这条是不是草书"的捷径。**引用该轴时必须使用 v10 之后的标签。**
-8. **分辨率上限**。折转的方折/圆转判定需要笔画约 25 px，现有图像笔画仅约 11 px，信噪比接近 1。折转 0.618、收笔 0.596 已是这套图像的上限，换更大模型不会改善。
-9. **伪标签的分侧可靠性**。按分侧 Top 30% 抽伪标签时，多数类一侧命中 0.91–1.00，少数类一侧只有 0.54–0.71（露锋 0.543、欹侧 0.632、外拓 0.617）。**伪标签不能用于补弱轴少数类。**
-10. **书家覆盖不均**。有的书家 180 张，有的仅 2 张。
+Axes without reported reliability must not be treated as reliable labels.
 
-## 八、划分方式
+Pseudo-labels must not be cited as human labels; `source=pseudo` must remain attached to every such row.
 
-三方按书家完全隔离，无共同书家：
+The 220-character stroke-level batch must not be used for conclusions that depend on script-specific subsets, because most cells contain too few positive examples.
 
-| 集合 | 书家数 | 样本 | 用途 |
-|---|---|---|---|
-| train | 39 | 5,296 | 训练 |
-| val | 5 | 715 | 调参 |
-| test_unseen | 5 | 807 | 未见书家的泛化测试 |
+## 7. Known Biases and Limitations
 
-划分文件见 data/splits.csv。禁止随机划分——同一书家的字同时出现在两侧，模型记住的是人，不是风格。
+1. **Script confounding.** Positive-class rates for Turn across the five scripts were 87%, 66%, 40%, 10%, and 0%; for Exposure they were 89%, 74%, 70%, 99%, and 100%. These axes are strongly tied to script at the corpus level. A low-dimensional bottleneck can mitigate but not remove this dependence; within-script AUC remains only approximately 0.58–0.62.
+2. **Coverage.** Human annotations cover 1,312 / 6,818 characters, approximately **19.2%**, and only 256 characters have all eight axes. The remaining library scores are model predictions and must not be cited as human labels.
+3. **Trade-off from expansion.** Balanced sampling substantially improved Linkage (0.575 → 0.694) and Spread (0.623 → 0.693), but cross-script Linkage performance declined (leave-one-script-out AUC 0.667 → 0.519). Adding within-script variation can increase reliance on script-specific cues; these are two sides of the same trade-off.
+4. **Annotation protocol.** A 48-character controlled comparison showed that interleaved and grouped workflows had little effect on Turn (AC1 0.907), a larger effect on Weight (0.586), and an exception in seal script (five of ten Linkage judgements changed). Expansion rounds used the interleaved protocol.
+5. **Form definition.** “Balanced/square form” served as the fallback category in the three-class Form annotation, with only 61.3% raw agreement. Those categorical labels have low reliability, so Form is instead represented by a continuous aspect ratio measured from the ink outline.
+6. **Stroke-level labels.** “Long” and “square turn” agreed well with measurements; “thick” and “thin” did not validate (29% and 17%) and should not enter quantitative analysis.
+7. **Script contamination of Tilt.** In the original labels, all 88 standard-script and 84 clerical-script characters were marked upright. A blind test of 20 characters found four slanted examples in standard script and two in clerical script. After re-annotation, overall Tilt AUC decreased from 0.660 to 0.622. The decrease came entirely from the newly measurable standard-script cell (0.547); prior running-script (0.717) and cursive-script (0.603) results were unchanged. Leave-one-script-out AUC of 0.553 is near chance, indicating that earlier scores partly exploited the shortcut “is this cursive?” Only labels produced after the v10 correction should be used for this axis.
+8. **Resolution ceiling.** Distinguishing square from round turns requires strokes of approximately 25 px, whereas current strokes are only about 11 px wide and the signal-to-noise ratio is close to one. Turn AUC 0.618 and Ending AUC 0.596 may be near the ceiling for these images; a larger model is unlikely to resolve the limitation.
+9. **Side-specific reliability of pseudo-labels.** When sampling the top 30% separately for each side, precision on the majority-class side was 0.91–1.00, but only 0.54–0.71 on the minority-class side (revealed tip 0.543, slanted 0.632, outward spread 0.617). Pseudo-labels cannot compensate for weak-axis minority classes.
+10. **Uneven calligrapher coverage.** Some calligraphers contribute 180 images while others contribute only two.
 
-## 九、维护
+## 8. Split
 
-版本 v0.9。变更记录：
+The three partitions are fully isolated by calligrapher, with no shared calligrapher:
 
-- **v0.9**：轻量主干对照实验——MobileNetV3-small（0.98 M）test_unseen 0.813–0.825（三次重复，交付权重 0.813）、ShuffleNetV2-x0.5（0.44 M）0.807、自定义 4 层小 CNN（1.2 M）0.810，均高于线性探针 0.793 与 ResNet18 解冻 layer4 的 0.782，推荐基线改为 MobileNetV3-small。半监督自训练（Platt 校准后 >0.95 的高置信伪标签）test +0.009 / val 0.000，判定不成立，未并入交付。全库分值与层级表已切换到 MobileNet（`predicted_scores_6818_v10.csv`）；层级表的人工来源改从 `labels_master.csv` 取，修正了旧版漏掉第四轮、导致 172 条欹正仍为旧值的问题；`字形` 来源由「模型」改标为「公式」（墨迹宽高比解析量）。追加冻结浅层对照（0.82 M 可训）：val 0.740 / test 0.811，不如全参数训练的 0.801 / 0.822，冻结浅层不成立。第五节深度基线段落随之改写。
+| Split | Calligraphers | Samples | Purpose |
+|---|---:|---:|---|
+| train | 39 | 5,296 | Training |
+| val | 5 | 715 | Hyperparameter selection |
+| test_unseen | 5 | 807 | Generalization to unseen calligraphers |
 
-- **v0.8**：欹正轴纠偏——楷/隶 172 张重标（存在性盲测 20 张确认系统性偏差）；定向补样 100 条（藏露 60 保留、收笔 40 因草书 0.603 → 0.526 已回滚）；标签收敛为 `labels_master.csv`（4,381 条 / 1,064 图）。新增层级表 `full_library_hierarchy.csv`；深度伪标签与合并训练表经实测无效，归档在 `out/`，未纳入交付。第七节补分辨率上限、书体污染、伪标签分侧可靠性三条局限。
-- **v0.7**：主动学习扩充 400 条（按书体均分）。连绵 0.575 → 0.694、收放 0.623 → 0.693；同时记录连绵跨书体退化（0.667 → 0.519）。全库分值更新为 v9，附状态与置信度。
-- **v0.6**：清理过时文档与图，九轴流水线统一，收笔更正为 346 条。
-- **v0.3**：初版 543 条标注与八轴分值。
+The split file is `DATA/annotations/splits.csv`. Random character-level splitting is prohibited: if the same calligrapher appears on both sides, a model memorizes identity rather than style.
 
-后续计划：① 深浅两版伪标签均已验证无效（深度版 val −0.030 / test −0.006），不再投；② 低位弱轴不再靠加标注解决，等待更高分辨率源图；③ 本次交付只含数据集本体与基线，不含生成模型。
+## 9. Maintenance
 
-## 十、文件清单与校验
+Version v0.9. Change history:
 
-交付文件（均在 `data/`）：
+- **v0.9:** Controlled lightweight-backbone experiments. MobileNetV3-small (0.98 M) reached `test_unseen` AUC 0.813–0.825 over three runs (released weights: 0.813), ShuffleNetV2-x0.5 (0.44 M) reached 0.807, and a custom four-layer CNN (1.2 M) reached 0.810; all exceeded the linear probe at 0.793 and ResNet18 with `layer4` unfrozen at 0.782. The recommended baseline was changed to MobileNetV3-small. Semi-supervised self-training with high-confidence pseudo-labels after Platt calibration above 0.95 yielded test +0.009 and validation 0.000 and was rejected. Library-wide scores and the hierarchy table were switched to MobileNet (`predicted_scores_6818_v10.csv`). Human-source rows in the hierarchy table are now derived from `labels_master.csv`, fixing an older omission of round 4 that left 172 Tilt records at their pre-correction values. The source of Form was changed from “model” to “formula” because it is a parsed aspect ratio of the ink outline. A shallow-freezing control (0.82 M trainable parameters) reached val 0.740 / test 0.811, below full-parameter training at 0.801 / 0.822; freezing shallow layers was rejected. Section 5 was rewritten accordingly.
+- **v0.8:** Tilt correction: 172 standard- and clerical-script images were re-annotated after a 20-image blind existence test confirmed systematic bias. Targeted sampling added 100 records (60 Exposure records retained; 40 Ending records were rolled back after cursive-script AUC fell from 0.603 to 0.526). Labels were consolidated into `labels_master.csv` (4,381 records / 1,064 images). The hierarchy table `full_library_hierarchy.csv` was added. Deep pseudo-labels and merged training tables were empirically ineffective and archived under `out/`, not released. Section 7 added limitations concerning resolution, script contamination, and side-specific pseudo-label reliability.
+- **v0.7:** Added 400 active-learning annotations balanced by script. Linkage improved from 0.575 to 0.694 and Spread from 0.623 to 0.693, while cross-script Linkage degradation (0.667 → 0.519) was recorded. Library-wide scores were updated to v9 with status and confidence fields.
+- **v0.6:** Removed outdated documentation and figures, unified the nine-axis pipeline, and corrected the Ending count to 346 records.
+- **v0.3:** Initial release with 543 annotations and eight-axis scores.
 
-| 文件 | 行数 | 内容 |
-|---|---|---|
-| `labels_master.csv` | 4,761 | 八轴人工标注主表，含 `y` / `value` / `source` / `split` |
-| `full_library_hierarchy.csv` | 6,818 | 朝代→书家→书体→逐字九轴 + 来源 + 置信度 |
-| `splits.csv` | 6,818 | 书家隔离三方划分 |
-| `predicted_scores_6818_v9.csv` / `v10.csv` | 6,818 | v9 线性探针基线、**v10 MobileNetV3-small 基线（推荐）**，均含状态与置信度 |
-| `expansion_labels_400.csv` | 400 | 前三轮主动学习扩充 |
-| `axes_labels.csv` / `axes_labels6.csv` / `form_labels.csv` / `end_axis_346.csv` | 544 / 496 / 496 / 346 | 四份原始标注，保留原样 |
-| `stroke_level_220.csv` | 220 | 笔画级标注（仅"长""方折"可用） |
-| 原始图像 | 6,832 | `hcsu/tie` 3,687 + `hcsu/bei` 3,145（清单内 6,818，另 14 张不在册） |
+Planned work: both shallow and deep pseudo-labelling were ineffective (deep version: val −0.030 / test −0.006) and will not be pursued further. Weak low-level axes will not be addressed solely by adding labels and await higher-resolution source images. This release contains only the dataset and baselines; it does not include a generation model.
 
-校验脚本 `out/validate_dataset.py`，2026-12-09 全部通过：
+## 10. File List and Validation
 
-- 在册 6,818 张全部存在，磁盘仅多出已知 14 张
-- 标签取值合法、无重复 (轴,图)、标签图均在册
-- 人工 4,761 条 / 1,312 图，与文档一致
-- `split` 列与 `splits.csv` 零不一致
-- 层级表 6,818 行无重复、列齐全、人工来源计数与标注量自洽
+Released files are organized under `DATA/annotations/`, `DATA/scores/`, and `DATA/results/`:
 
-## 十一、信度复核（2026-12-10）
+| File | Rows | Contents |
+|---|---:|---|
+| `labels_master.csv` | 4,761 | Master human-annotation table; includes `y`, `value`, `source`, and `split` |
+| `full_library_hierarchy.csv` | 6,818 | Dynasty → calligrapher → script → nine axes, with source and confidence |
+| `splits.csv` | 6,818 | Calligrapher-isolated three-way split |
+| `predicted_scores_6818_v9.csv` / `v10.csv` | 6,818 | v9 linear-probe baseline and **recommended v10 MobileNetV3-small baseline**, both with status and confidence |
+| `expansion_labels_400.csv` | 400 | First three active-learning expansion rounds |
+| `axes_labels.csv` / `axes_labels6.csv` / `form_labels.csv` / `end_axis_346.csv` | 544 / 496 / 496 / 346 | Four original annotation batches retained unchanged |
+| `stroke_level_220.csv` | 220 | Stroke-level annotations (only “long” and “square turn” validated) |
+| Original images | 6,832 | `hcsu/tie` 3,687 + `hcsu/bei` 3,145; 6,818 are listed in the manifest and 14 additional files are present on disk |
 
-`code/ac1_ci.py` 从 `second_annotator/` 的逐条配对数据重算 Gwet AC1，并按条目重抽样 4000 次给出 95% 区间；结果在 `data/ac1_ci.csv`。
+The validation script `out/validate_dataset.py` passed all checks on 2026-12-09:
 
-- 口径统一为「难辨保留为一个类别」，与正文一致。折转因此为 .759。
-- 七条轴与历史记录逐位相同：轻重 .515、连绵 .696、疏密 .582、字形 .460、欹正 .714、收放 .640，以及折转（统一口径前 .683）。
-- 藏露 .848（校准后配对，区间 [.720, .925]）；顿挫 .300（区间 [.082, .505]）。
-- 收笔没有两人配对数据（该批标在双标集关闭之后），因此不为它报告 AC1，表内留空。
-- 区间宽度在 0.21 到 0.45 之间，除顿挫外各轴区间两两重叠：这批数据支持「某条轴大致可用」，不支持轴与轴之间的排序。
+- all 6,818 manifest images existed, with only the 14 known additional files on disk;
+- label values were legal, no `(axis, image)` pair was duplicated, and every labelled image was in the manifest;
+- 4,761 human records covered 1,312 images, matching the documentation;
+- the `split` column had zero inconsistencies with `splits.csv`;
+- the hierarchy table had 6,818 unique rows, all required columns, and human-source counts consistent with the annotations.
 
-三协议评估以 `labels_master` 为准，由 `code/eval_axes.py` 重算并写入 `data/eval_axes.csv`，跑一遍与已发布文件逐字节一致。`v9_eval.csv` 早于 round4 标注，不要与它混用。
+## 11. Reliability Review (2026-12-10)
+
+`CODE/code/ac1_ci.py` recomputes Gwet's AC1 from item-level paired records (the historical `second_annotator/` working directory is not part of the minimal release) and uses 4,000 bootstrap resamples by item to obtain 95% intervals. Results are in `DATA/results/ac1_ci.csv`.
+
+The protocol was unified to retain “indistinguishable” as a category, consistent with the main text. Under this protocol, Turn is .759.
+
+Seven axes match the historical records digit for digit: Weight .515, Linkage .696, Density .582, Form .460, Tilt .714, Spread .640, and Turn .683 before protocol unification.
+
+Exposure is .848 for the calibrated paired round (interval [.720, .925]); Staccato is .300 (interval [.082, .505]).
+
+Ending has no two-reader paired data because that batch was annotated after the double-annotation set closed. No AC1 is therefore reported and its table entry remains empty.
+
+Interval widths range from 0.21 to 0.45. Apart from Staccato, intervals overlap across axes. These data support the conclusion that an axis is broadly usable, but do not support a strict ranking among axes.
+
+The three-protocol evaluation uses `labels_master` and is recomputed from `CODE/` with `python code/eval_axes.py`; its output corresponds to `DATA/results/eval_axes.csv`. `v9_eval.csv` predates round 4 and must not be mixed with the current evaluation.
