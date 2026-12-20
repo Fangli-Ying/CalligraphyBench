@@ -1,6 +1,5 @@
 title: CalligraphyBench
 description: A Benchmark for Learning Chinese Calligraphy Style Attributes
-theme: jekyll-theme-cayman
 show_downloads: false
 lang: en
 kramdown:
