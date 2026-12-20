@@ -240,7 +240,6 @@ DOCUMENTATION/
   original_zh/  historical documentation and the Chinese annotation instrument
 CODE/code/      evaluation, agreement, feature, annotation, and demo-generation scripts
 demo/           bilingual character/crop browser
-PAPER/          paper source, bibliography, figure, and compiled PDF in the full release
 README.md, ACCESS_AND_LICENSE.md, CFP_COMPLIANCE.md, CHECKSUMS.sha256
 ```
 

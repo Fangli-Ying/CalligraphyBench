@@ -32,7 +32,6 @@ The figure follows one held-out unseen-calligrapher crop through the released an
 | `DOCUMENTATION/` | English datasheet, data index, codebook, data statement, README figures, and translated historical project documentation; `original_zh/` retains its historical path and contains the annotator instrument (docx) |
 | `CODE/` | evaluation, agreement, annotation, and demo-generation tooling |
 | `demo/` | bilingual character/crop browser with embedded released scores and relative links to `DATA/corpus/`; serve the artifact root or open the page after extraction |
-| `PAPER/` | LaTeX source, bibliography, figure, and the verified submitted PDF |
 
 ---
 
@@ -41,7 +40,7 @@ CFP compliance map: see `CFP_COMPLIANCE.md`.
 ## 2. Access
 
 - Repository (stable): https://github.com/Fangli-Ying/CalligraphyBench
-- Archival copy with a DOI: Zenodo release, [10.5281/zenodo.25406430](https://doi.org/10.5281/zenodo.25406430); this artifact is the exact tree that will be archived
+- Archival copy: Zenodo concept DOI [10.5281/zenodo.25406429](https://doi.org/10.5281/zenodo.25406429), which resolves to the latest published version; each immutable release also has its own version DOI
 - No registration, no request form, no credentialing: the full dataset is in `DATA/`.
 
 ## 3. Licence
@@ -98,4 +97,4 @@ sha256sum -c CHECKSUMS.sha256
 
 ## 8. Citation
 
-See `PAPER/refs.bib` and the repository README.
+Use the Zenodo record DOI and the repository citation metadata. The manuscript source and compiled PDF are not included in this data-only archive.

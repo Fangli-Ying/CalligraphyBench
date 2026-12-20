@@ -3,7 +3,7 @@
 ## Stable access
 
 GitHub: https://github.com/Fangli-Ying/CalligraphyBench
-Zenodo DOI: [10.5281/zenodo.25406430](https://doi.org/10.5281/zenodo.25406430). The tree in this artifact is exactly what will be archived.
+Zenodo concept DOI: [10.5281/zenodo.25406429](https://doi.org/10.5281/zenodo.25406429). The concept record resolves to the latest published version, while each published Zenodo release has a separate immutable version DOI.
 
 ## For reviewers
 
