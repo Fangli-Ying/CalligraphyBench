@@ -120,5 +120,4 @@ All artifacts are hosted in this GitHub repository, archived with Zenodo DOI (**
   location={Dublin, Ireland},
   doi={TODO ACM DOI}
 }
-
 ```
