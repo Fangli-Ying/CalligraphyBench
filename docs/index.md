@@ -1,16 +1,29 @@
-```
 ---
 title: CalligraphyBench
 ---
 
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 # CalligraphyBench
-> A Benchmark for Learning Chinese Calligraphy Style Attributes
+
+> A Benchmark for Learning Chinese Calligraphy Style Attributes<br>
 > **WWW '27 Companion — Resource Track**
 
-**Authors**: Yihai Sun, Aoxiang Zhou, Fangli Ying
+**Authors**: Yihai Sun, Aoxiang Zhou, Fangli Ying<br>
 **Affiliation**: East China University of Science and Technology
 
-Project Page: https://fangli-ying.github.io/CalligraphyBench
+Project Page: https://fangli-ying.github.io/CalligraphyBench<br>
 GitHub Repository: https://github.com/Fangli-Ying/CalligraphyBench
 
 ## Abstract
@@ -31,6 +44,7 @@ Three evaluation protocols:
 Key finding: **strong negative correlation between human annotation agreement and machine within-script prediction performance ($\rho=-0.96$, Spearman)**. High human inter-rater agreement **does not guarantee** that a computational model can recover that style attribute from character images.
 
 ![Figure1: annotated samples & AC1-WS-AUC inversion scatter plot](assets/fig1.png)
+
 > Figure 1: (a) annotated positive / negative character examples for each attribute. (b) Scatter plot showing inversion between annotator agreement (AC1) and within-script AUC.
 
 ## Dataset Overview
@@ -41,9 +55,11 @@ Scripts covered: running, cursive, standard, clerical, seal.
 Total source corpus size: **6,818 characters from 49 distinct calligraphers**. Released annotated subset: **1,312 characters**.
 
 Attributes (binary judgement + explicit "indistinguishable" escape option):
+
 > Turn, Weight, Linkage, Density, Exposure, Tilt, Spread, Ending, Form, Staccato
 
 ### Measurability Map (Main Results Table)
+
 | Attribute | $n$ | AC1 | LOCO | LOSO | WS-AUC | $\Delta$ | $\eta^2$ | Reading |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | Weight | 558 | .515 | .913 | .882 | **.796** | .031 | .088 | computable |
@@ -61,6 +77,7 @@ Attributes (binary judgement + explicit "indistinguishable" escape option):
 > $n$ excludes "indistinguishable" judgements. $\Delta=\text{LOCO}-\text{LOSO}$. $\eta^2$ = fraction of score variance explained by script identity.
 
 ### Inter-annotator Reliability (Gwet AC1, 80 double-annotated samples)
+
 | Term | AC1 | 95% Bootstrap CI |
 |---|---|---|
 | Weight | .515 | [.322, .702] |
