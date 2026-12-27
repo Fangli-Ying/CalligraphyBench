@@ -1,26 +1,29 @@
-# Access, licence and reviewer instructions
+# Access, Licence and Reviewer Instructions
 
-## Stable access
+## Stable Access
 
-GitHub: https://github.com/Fangli-Ying/CalligraphyBench
-Zenodo concept DOI: [10.5281/zenodo.25406429](https://doi.org/10.5281/zenodo.25406429). The concept record resolves to the latest published version, while each published Zenodo release has a separate immutable version DOI.
+- **GitHub:** https://github.com/Fangli-Ying/CalligraphyBench
+- **Zenodo concept DOI:** [10.5281/zenodo.25406429](https://doi.org/10.5281/zenodo.25406429)
 
-## For reviewers
+The Zenodo concept record resolves to the latest published version, while each release has its own immutable version DOI.
 
-Everything needed to verify the claims is here and requires no download:
+## For Reviewers
 
-- annotation accuracy and coverage: `DATA/annotations/labels_master.csv` + `DOCUMENTATION/书法笔法属性标注规范.docx`
-- reliability: `DATA/results/ac1_ci.csv` and the double-labelled probes in `DATA/annotations/`
-- reproducibility: `CODE/code/eval_axes.py` regenerates Table 1 in seconds; precomputed features are in `DATA/derived/`
-- novelty relative to HCSU / MCCD: `DOCUMENTATION/DATASHEET.md`, section "why this is not another calligraphy dataset"
+The materials required to inspect and verify the resource are publicly available in the repository:
 
-## Licence statement
+- **Annotation coverage and labels:** `DATA/annotations/labels_master.csv` and `DOCUMENTATION/书法笔法属性标注规范.docx`
+- **Inter-annotator reliability:** `DATA/results/ac1_ci.csv` and the double-annotated records in `DATA/annotations/`
+- **Reproducibility:** `CODE/code/eval_axes.py` reproduces the evaluation results in Table 1 using the precomputed features in `DATA/derived/`
+- **Dataset motivation and scope:** `DOCUMENTATION/DATASHEET.md`; the paper provides the comparison with HCSU and MCCD.
 
-Data: CC BY-NC 4.0. Code: MIT. The images are derived from HCSU and redistributed under the upstream terms;
-commercial use requires separate permission from the upstream rights holder.
+The repository can be inspected directly on GitHub. Reproducing the evaluation locally requires downloading the relevant files.
+
+## Licence Statement
+
+Data, annotations, and derived materials are released under **CC BY-NC 4.0**. Source code is released under the **MIT License**.
+
+The images originate from HCSU and are redistributed under the applicable upstream licence terms. Commercial use of the images requires permission from the upstream rights holder or an appropriately licensed alternative.
 
 ## Ethics
 
-See `DOCUMENTATION/DATASHEET.md` and Section 6 of the paper: provenance and licence, redistribution scope,
-human subjects (none), bias (canonical literati corpus), misuse (attribution of works, forgery), and the
-non-commercial limitation.
+See `DOCUMENTATION/DATASHEET.md` and Section 6 of the accompanying paper for information on data provenance, licensing, redistribution scope, human subjects (none), dataset bias, potential misuse, and non-commercial restrictions.
