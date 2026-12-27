@@ -1,15 +1,15 @@
 # Data Statement
 
-**Language:** Chinese character images, with English glosses provided for the style-term names.
+**Language:** Chinese characters, with English glosses for calligraphy style terms.
 
-**Genre:** Historical Chinese calligraphy, including rubbings and stone inscriptions, represented through images and character-level labels.
+**Genre:** Historical Chinese calligraphy, including rubbings and stone inscriptions, represented as character images with per-character annotations.
 
-**Provenance:** Images are sourced from HCSU (Tongji University; CC BY-NC 4.0). Annotations, scores, and derived features were produced for this resource.
+**Provenance:** Images originate from HCSU (Tongji University) and are redistributed under CC BY-NC 4.0. Annotations, scores, and derived features were produced as part of this project.
 
-**Annotation:** One primary annotator. Eighty characters were re-annotated blindly by the same annotator, and a further 80 by a second annotator. Agreement is reported using Gwet's AC1 with bootstrap confidence intervals.
+**Annotation:** A primary annotator conducted the main annotation process. Reliability was assessed through blind re-annotation and independent second-reader judgements, with agreement reported using Gwet's AC1 and bootstrap confidence intervals.
 
-**Splits:** Calligrapher-isolated (39/5/5 calligraphers).
+**Splits:** Calligrapher-isolated training, validation, and test splits, covering 39, 5, and 5 calligraphers, respectively.
 
-**Caveats:** Human annotations cover 19.2% of the corpus. A blank cell means "not annotated", not "negative". The `_source` column distinguishes human annotations from model-generated values.
+**Limitations:** Human annotations cover 19.2% of the corpus. Missing annotations indicate unannotated attributes, not negative labels. Human, model-generated, and formula-derived values are distinguished through the `_source` field.
 
-**Licence:** CC BY-NC 4.0 for data and MIT for code. Commercial use requires permission from the upstream rights holder.
+**Licensing:** Data and derived materials are released under CC BY-NC 4.0; code is released under the MIT License. Commercial use of CC BY-NC materials requires permission from the relevant rights holders.
