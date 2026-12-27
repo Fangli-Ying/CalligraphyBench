@@ -1,31 +1,29 @@
-# CFP compliance map (WWW '27 Resource Track)
+# CFP Compliance Map (WWW '27 Resource Track)
 
-Every requirement in the resource-track call maps to a place in this artifact.
+This document maps the Resource Track requirements to the corresponding sections of the paper, repository, and submission materials.
 
-| CFP requirement | Where |
+| CFP requirement | Where addressed |
 |---|---|
-| context, motivation, value and contributions | `README.md` §1; paper §1-2 |
-| explicit descriptions of real-world use cases for intended target users | `README.md` §4 (three user groups); paper §3.1 |
-| stable access link | GitHub repo (in `README.md` §2); Zenodo concept archive: https://doi.org/10.5281/zenodo.25406429 |
-| explicit open-source or open-data licence statement | `DOCUMENTATION/LICENSE.md`; `ACCESS_AND_LICENSE.md`; `README.md` §3 |
-| comprehensive supporting documentation | `DOCUMENTATION/` (datasheet, data index, codebook, data statement, original instrument) |
-| full access to the intact dataset for independent verification | `DATA/` — corpus, annotations, scores, results, derived features |
-| data quality, novelty, annotation accuracy | `DOCUMENTATION/DATASHEET.md`; `DATA/results/ac1_ci.csv`; the 80+80 reliability probes in `DATA/annotations/` |
-| experimental reproducibility | `CODE/code/eval_axes.py` + `DATA/derived/`; reproduces Table 1 byte-for-byte in seconds (verified) |
-| ethics: provenance, privacy, licence, bias, misuse | `DOCUMENTATION/DATASHEET.md` (Ethics); paper §6; `ACCESS_AND_LICENSE.md` |
-| maintenance feasibility and sustainability | `DOCUMENTATION/DATASHEET.md` (Maintenance), `README.md` §7, and the [Zenodo concept archive](https://doi.org/10.5281/zenodo.25406429) |
-| practical usability | `DOCUMENTATION/DATA_INDEX.md`, `CODE/` scripts, `DATA/annotations/labels_wide.csv` (one row per character) |
-| 4-page single PDF including references | The manuscript is submitted through the conference system and is intentionally excluded from this data/code archive |
-| non-anonymous submission, single-blind review | Author metadata is maintained in the conference submission and Zenodo metadata; no manuscript tree is distributed here |
-| presentation and poster | no additional material in the artifact |
+| Context, motivation, value, and contributions | README introduction; paper §§1–2 |
+| Intended users and real-world applications | `README.md` §4; paper §3.1 |
+| Stable access | GitHub repository; Zenodo concept archive: https://doi.org/10.5281/zenodo.25406429 |
+| Open-data and open-source licensing | `DOCUMENTATION/LICENSE.md`, `ACCESS_AND_LICENSE.md`, and `README.md` §3 |
+| Supporting documentation | `DOCUMENTATION/` (datasheet, data index, codebook, data statement, and original annotation instrument) |
+| Full dataset access for independent verification | `DATA/` (corpus, annotations, scores, results, and derived features) |
+| Data quality, novelty, and annotation reliability | `DOCUMENTATION/DATASHEET.md`, `DATA/results/ac1_ci.csv`, and the reliability-probe records in `DATA/annotations/` |
+| Experimental reproducibility | `CODE/code/eval_axes.py` and `DATA/derived/`; the script regenerates the evaluation results reported in Table 1 using the released features and annotations |
+| Ethics, including provenance, privacy, licensing, bias, and potential misuse | `DOCUMENTATION/DATASHEET.md` (Ethics), paper §6, and `ACCESS_AND_LICENSE.md` |
+| Maintenance and sustainability | `DOCUMENTATION/DATASHEET.md` (Maintenance), `CHECKSUMS.sha256`, and the versioned Zenodo archive |
+| Practical usability | `DOCUMENTATION/DATA_INDEX.md`, `CODE/` scripts, and `DATA/annotations/labels_wide.csv` |
+| Four-page paper, including references | Manuscript submitted separately through the conference submission system; not included in this data and code archive |
+| Non-anonymous submission and single-blind review | Author information is maintained in the conference submission and associated Zenodo metadata; no manuscript source tree is distributed here |
+| Presentation and poster | No additional presentation or poster materials are included in this artifact |
 
-## Known gaps (stated rather than implied)
+## Known Gaps
 
-- The corpus is 19.2% annotated; the rest carries model scores only.
-- The upstream licence is non-commercial; commercial type foundries are not users.
-- The 80-item bootstrap AC1 intervals are wide (e.g., Weight .322-.702); Ending has no AC1.
-- No downstream generation evidence is claimed (a pilot is documented in `original_zh/生成实验记录.md`).
-- The `PAPER/` source and compiled PDF are not distributed in this archive; manuscript references describe the associated submission but are not archive file links.
-- A bilingual character/crop browser is included at `demo/index.html`; it embeds the
-  released scores and links to the redistributed corpus crops. An optional GitHub Pages
-  deployment and leaderboard may be hosted separately.
+- Human annotations cover 19.2% of the corpus. The remaining characters do not have human judgements; model-generated scores are released separately.
+- The upstream image licence is non-commercial. Commercial applications, including commercial type-foundry use, require separate permission or an appropriately licensed image source.
+- Some bootstrap AC1 confidence intervals are wide (e.g., Weight: 0.322–0.702), and Ending has no available AC1 estimate.
+- No downstream image-generation performance is claimed. A preliminary pilot is documented in `original_zh/生成实验记录.md`.
+- The `PAPER/` source files and compiled manuscript PDF are not included in this archive. References to the manuscript concern the associated conference submission.
+- A bilingual character and crop browser is included at `demo/index.html`. It displays released scores and links to the corresponding corpus images. GitHub Pages deployment and a leaderboard are optional extensions, not part of the current artifact.
