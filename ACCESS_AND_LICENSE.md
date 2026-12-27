@@ -11,9 +11,9 @@ The Zenodo concept record resolves to the latest published version, while each r
 
 The materials required to inspect and verify the resource are publicly available in the repository:
 
-- **Annotation coverage and labels:** `DATA/annotations/labels_master.csv` and `DOCUMENTATION/书法笔法属性标注规范.docx`
-- **Inter-annotator reliability:** `DATA/results/ac1_ci.csv` and the double-annotated records in `DATA/annotations/`
-- **Reproducibility:** `CODE/code/eval_axes.py` reproduces the evaluation results in Table 1 using the precomputed features in `DATA/derived/`
+- **Annotation coverage and labels:** `DATA/annotations/labels_master.csv` and `DOCUMENTATION/original_zh/书法笔法属性标注规范.docx`
+- **Inter-annotator reliability:** `DATA/results/ac1_ci.csv`; see `DOCUMENTATION/DATASHEET.md` for the annotation and reliability protocol.
+- **Reproducibility:** `CODE/code/eval_axes.py` reproduces the evaluation results in Table 1 using the precomputed features in `DATA/derived/`.
 - **Dataset motivation and scope:** `DOCUMENTATION/DATASHEET.md`; the paper provides the comparison with HCSU and MCCD.
 
 The repository can be inspected directly on GitHub. Reproducing the evaluation locally requires downloading the relevant files.
@@ -22,8 +22,8 @@ The repository can be inspected directly on GitHub. Reproducing the evaluation l
 
 Data, annotations, and derived materials are released under **CC BY-NC 4.0**. Source code is released under the **MIT License**.
 
-The images originate from HCSU and are redistributed under the applicable upstream licence terms. Commercial use of the images requires permission from the upstream rights holder or an appropriately licensed alternative.
+The original images originate from HCSU and are redistributed under the applicable upstream licence terms. The non-commercial restriction applies to all materials released under CC BY-NC 4.0. Commercial use requires permission from the relevant rights holders or appropriately licensed alternative materials.
 
 ## Ethics
 
-See `DOCUMENTATION/DATASHEET.md` and Section 6 of the accompanying paper for information on data provenance, licensing, redistribution scope, human subjects (none), dataset bias, potential misuse, and non-commercial restrictions.
+See `DOCUMENTATION/DATASHEET.md` and Section 6 of the accompanying paper for information on data provenance, licensing, redistribution scope, human-subject considerations, dataset bias, potential misuse, and non-commercial restrictions.
