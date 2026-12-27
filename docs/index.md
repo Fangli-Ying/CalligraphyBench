@@ -2,74 +2,71 @@
 title: CalligraphyBench
 ---
 
-# CalligraphyBench
+<div class="project-intro">
+  <p class="eyebrow">The Web Conference 2027 · Resource Track</p>
+  <p class="project-lead">A character-level benchmark for evaluating the reliability, cross-script transportability, and visual recoverability of Chinese calligraphy style attributes.</p>
+  <p><strong>Authors:</strong> Yihai Sun, Aoxiang Zhou, Fangli Ying</p>
+  <p><strong>Affiliation:</strong> East China University of Science and Technology</p>
+  <div class="project-links">
+    <a href="https://github.com/Fangli-Ying/CalligraphyBench">GitHub repository</a>
+    <a href="https://doi.org/10.5281/zenodo.25406429">Zenodo archive</a>
+    <a href="https://github.com/Fangli-Ying/CalligraphyBench/tree/main/demo">Dataset browser</a>
+  </div>
+</div>
 
-> A Benchmark for Learning Chinese Calligraphy Style Attributes
+<div class="page-nav">
+  <a href="#overview">Overview</a>
+  <a href="#dataset">Dataset</a>
+  <a href="#results">Main results</a>
+  <a href="#reliability">Reliability</a>
+  <a href="#method">Method</a>
+  <a href="#access">Access</a>
+</div>
 
-**Submitted to:** The Web Conference 2027 (WWW '27), Resource Track
+## Overview
 
-**Authors:** Yihai Sun, Aoxiang Zhou, Fangli Ying
+Traditional Chinese calligraphy is described using a rich vocabulary of brushwork and structural attributes. Terms such as *square*, *round*, *heavy*, and *connected* are widely used in calligraphy analysis, yet their reliability as character-level labels and their recoverability from images have received limited systematic evaluation.
 
-**Affiliation:** East China University of Science and Technology
+**CalligraphyBench** investigates whether these qualitative attributes can be annotated consistently, compared across scripts, and identified from individual character images. The resource is built from 6,818 character images originating from the HCSU corpus. Human annotations cover 1,312 characters and comprise 4,761 character–attribute judgements.
 
-**Project Page:** https://fangli-ying.github.io/CalligraphyBench
+Ten annotation targets were explored. Eight binary attributes are included in the main predictive evaluation; Form is represented by a winsorised width-to-height measurement, and Staccato was retired following annotation experiments.
 
-**GitHub:** https://github.com/Fangli-Ying/CalligraphyBench
+The benchmark examines three complementary properties:
 
-**Dataset Archive:** [Zenodo — 10.5281/zenodo.25406429](https://doi.org/10.5281/zenodo.25406429)
+1. **Annotation reliability**, measured using Gwet's AC1.
+2. **Cross-script transportability**, assessed using the difference between LOCO and LOSO performance and the proportion of score variance associated with script.
+3. **Visual decodability**, evaluated using within-script prediction performance.
 
----
-
-## Abstract
-
-Traditional Chinese calligraphy is described using a rich vocabulary of brushwork and structural attributes. However, the reliability and computational recoverability of these descriptive terms have received limited systematic evaluation.
-
-We introduce **CalligraphyBench**, a character-level benchmark designed to investigate whether qualitative calligraphy attributes can be consistently annotated and recovered from character images. The resource contains 6,818 character images from 49 calligraphers across five scripts, with human annotations covering 1,312 characters and comprising 4,761 judgements.
-
-We investigate ten annotation targets through three complementary criteria: inter-annotator agreement, cross-script transportability, and computational decodability. Eight attributes are included in the main AUC evaluation; Form is represented through direct measurement, while Staccato was retired following annotation experiments.
-
-The main evaluation uses ResNet18 multi-crop representations, a 32-dimensional PCA bottleneck, and a linear probe. We evaluate the representations using within-script (WS), leave-one-calligrapher-out (LOCO), and leave-one-script-out (LOSO) protocols.
-
-A key finding is the strong negative association between human annotation agreement and within-script computational performance (Spearman's ρ = −0.96 across seven attributes with both measurements). This demonstrates that consistent human judgements do not necessarily imply that an attribute can be reliably recovered from character images.
+A central finding is an inverse association between annotation agreement and computational performance: across the seven evaluated attributes with available AC1 estimates, Spearman's rank correlation is approximately **−0.96**. Consistent human judgements therefore do not necessarily imply that an attribute is readily recoverable from character images.
 
 ![CalligraphyBench: annotated examples and agreement–decodability analysis](assets/fig1.png)
 
-*Figure 1. Annotated character examples and the relationship between inter-annotator agreement and within-script AUC.*
+*Figure 1. Representative attribute annotations and the relationship between inter-annotator agreement and within-script AUC.*
 
-## 1. Dataset Overview
+## Dataset at a glance
 
-CalligraphyBench is built from character images originating from the HCSU corpus.
+<div class="stats-grid">
+  <div class="stat-card"><span class="stat-value">6,818</span><span class="stat-label">Character images</span></div>
+  <div class="stat-card"><span class="stat-value">49</span><span class="stat-label">Calligraphers</span></div>
+  <div class="stat-card"><span class="stat-value">5</span><span class="stat-label">Scripts</span></div>
+  <div class="stat-card"><span class="stat-value">1,312</span><span class="stat-label">Annotated characters</span></div>
+  <div class="stat-card"><span class="stat-value">4,761</span><span class="stat-label">Human judgements</span></div>
+  <div class="stat-card"><span class="stat-value">19.2%</span><span class="stat-label">Annotation coverage</span></div>
+</div>
 
-| Property | Description |
-|---|---|
-| Corpus images | 6,818 |
-| Image resolution | 256 × 256 pixels |
-| Calligraphers | 49 |
-| Scripts | 5 |
-| Annotated characters | 1,312 |
-| Human judgements | 4,761 |
-| Annotation coverage | 19.2% |
+The images are distributed at their original 256 × 256 resolution. The five scripts are running, cursive, standard, clerical, and seal. The corpus contains 3,683 *tie* (inscription rubbings) and 3,135 *bei* (stone inscriptions).
 
-The five scripts are running, cursive, standard, clerical, and seal.
+The eight evaluated attributes are **Turn, Weight, Linkage, Density, Exposure, Tilt, Spread,** and **Ending**. The additional targets are **Form**, converted to a winsorised width-to-height ratio, and **Staccato**, which was not retained in the final evaluation. Categorical annotation also included a third **Cannot judge** option.
 
-The ten annotation targets cover different aspects of calligraphic appearance:
+## Main results
 
-- **Evaluated attributes:** Turn, Weight, Linkage, Density, Exposure, Tilt, Spread, and Ending.
-- **Additional targets:** Form, represented through a winsorised width-to-height ratio, and Staccato, which was retired.
+The main evaluation reports three grouped protocols:
 
-Each categorical annotation also provided a third option for cases that could not be judged reliably.
+- **WS — Within-script:** evaluation within each script, holding out calligraphers.
+- **LOCO — Leave-one-calligrapher-out:** evaluation on calligraphers excluded from the corresponding training fold.
+- **LOSO — Leave-one-script-out:** evaluation on a script excluded from the corresponding training fold.
 
-## 2. Main Results: Attribute Measurability
-
-The benchmark assesses each evaluated attribute using three complementary criteria:
-
-1. Inter-annotator agreement, measured by Gwet's AC1.
-2. Cross-script transportability, measured using Δ and η².
-3. Computational decodability, measured using within-script AUC.
-
-### Main evaluation results
-
-| Attribute | n | AC1 | LOCO | LOSO | WS-AUC | Δ | η² | Interpretation |
+| Attribute | n | AC1 | LOCO | LOSO | WS-AUC† | Δ | η² | Interpretation |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | Weight | 558 | .515 | .913 | .882 | **.796** | .031 | .088 | Computable |
 | Density | 493 | .582 | .822 | .806 | **.715** | .016 | .059 | Computable |
@@ -80,21 +77,23 @@ The benchmark assesses each evaluated attribute using three complementary criter
 | Ending | 461 | — | .721 | .602 | .627 | .119 | .405 | Moderate |
 | Exposure | 640 | .848 | .805 | .721 | .582 | .084 | .497 | Weak |
 
-The operational thresholds used for interpretation are:
+The benchmark uses the following operational thresholds:
 
-- Agreement: AC1 ≥ 0.50.
-- Transportability: Δ ≤ 0.05 and η² ≤ 0.15.
-- Decodability: WS-AUC ≥ 0.60.
+| Criterion | Threshold |
+|---|---|
+| Inter-annotator agreement | AC1 ≥ 0.50 |
+| Cross-script transportability | Δ ≤ 0.05 and η² ≤ 0.15 |
+| Within-script decodability | WS-AUC ≥ 0.60 |
 
-Both transportability conditions must be satisfied. An attribute meeting the agreement and decodability thresholds but failing transportability is considered suitable only within a known script.
+Both transportability conditions must be satisfied. An attribute that meets the agreement and decodability thresholds but fails transportability is interpreted as suitable only within a known script. An attribute that fails the decodability threshold is classified as weak. Ending is classified as moderate because an AC1 estimate is unavailable.
 
-Here, Δ = LOCO − LOSO, and η² represents the proportion of score variance associated with script identity.
+Here, **Δ = LOCO − LOSO**, and **η²** is the proportion of score variance associated with script identity. The sample count *n* refers to binary judgements used in the predictive evaluation; Cannot-judge responses are not treated as negative labels.
 
-The results distinguish attributes that support cross-script use from those whose interpretation is more dependent on the script.
+<small>† WS-AUC values use the orientation-corrected calculation reported by the evaluation script: max(AUC, 1 − AUC). They represent direction-invariant separability rather than AUC under a fixed score polarity.</small>
 
-## 3. Inter-Annotator Reliability
+## Annotation reliability
 
-Gwet's AC1 estimates and 95% bootstrap confidence intervals are reported for 80 paired judgements per attribute.
+Inter-annotator agreement is reported using Gwet's AC1 with 95% bootstrap confidence intervals. The released summary contains 80 paired samples for each listed target.
 
 | Attribute | AC1 | 95% Bootstrap CI |
 |---|---:|---|
@@ -108,15 +107,15 @@ Gwet's AC1 estimates and 95% bootstrap confidence intervals are reported for 80 
 | Form | .460 | [.297, .611] |
 | Staccato | .300 | [.082, .505] |
 
-Ending has no available reliability estimate because its annotation was conducted after the double-annotation set had been completed.
+Ending has no AC1 estimate because it was annotated after the double-annotation set had been completed. Form and Staccato are additional annotation targets and are not part of the eight-attribute AUC evaluation.
 
-**Reliability data limitation:** The public repository includes the primary reader's blind re-annotation file (`relabel_blind_80.csv`). The separate second-reader source files used to calculate the reported AC1 estimates are not included in the public release. Consequently, these estimates cannot currently be independently recomputed using only the released annotation files.
+<div class="note">
+  <strong>Release limitation.</strong> The public repository includes the primary reader's blind re-annotation file (<code>relabel_blind_80.csv</code>), but does not include the separate second-reader source records used to calculate the reported AC1 estimates. The published estimates therefore cannot be independently recomputed from the released annotation files alone.
+</div>
 
-Form and Staccato are reported here as additional annotation targets, not as part of the eight-attribute AUC evaluation.
+## Dataset splits and features
 
-## 4. Dataset Splits
-
-The dataset uses calligrapher-isolated splits to evaluate generalization to previously unseen calligraphers.
+The dataset uses calligrapher-isolated partitions:
 
 | Split | Calligraphers | Characters |
 |---|---:|---:|
@@ -125,54 +124,50 @@ The dataset uses calligrapher-isolated splits to evaluate generalization to prev
 | Test | 5 | 807 |
 | **Total** | **49** | **6,818** |
 
-This partitioning prevents the same calligrapher from appearing across training, validation, and test sets.
+No calligrapher is shared across the training, validation, and test partitions.
 
-## 5. Features and Evaluation
+The repository provides three types of precomputed visual features:
 
-The repository provides several precomputed visual representations:
+- **20 geometric descriptors**
+- **512-dimensional Histogram of Oriented Gradients (HOG) features**
+- **1,536-dimensional ResNet18 multi-crop representations**
 
-- 20 geometric descriptors.
-- 512-dimensional Histogram of Oriented Gradients (HOG) features.
-- 1,536-dimensional ResNet18 multi-crop representations.
+The main evaluation standardizes the ResNet18 representations, reduces them to 32 dimensions using PCA, and applies a linear probe. The separately released MobileNetV3-small scores provide library-wide per-character predictions; they are distinct from the linear-probe results in the main evaluation.
 
-The main evaluation uses the ResNet18 representations, reduced to 32 dimensions using PCA before linear probing.
+## Methodological notes
 
-Three protocols are used:
+The current evaluation implementation fits feature standardization and the 32-dimensional PCA projection once using the complete set of 6,818 feature vectors, before the grouped prediction folds are evaluated. Consequently, held-out feature vectors contribute to the unsupervised PCA transformation, although their labels are excluded from the corresponding linear-probe training fold. The LOCO and LOSO results should therefore be interpreted as grouped evaluation with a shared, transductive feature transformation, rather than as a fully inductive pipeline in which held-out feature vectors are unseen during representation fitting.
 
-- **WS:** Within-script evaluation.
-- **LOCO:** Leave-one-calligrapher-out evaluation.
-- **LOSO:** Leave-one-script-out evaluation.
+The reported AUC is orientation-corrected as max(AUC, 1 − AUC). This makes the reported score independent of the direction of the model output, but it differs from conventional AUC with a fixed positive-score orientation. These implementation details should be considered when comparing the results with other benchmarks.
 
-Separately, the released MobileNetV3-small model provides library-wide per-character prediction scores. These predictions are distinct from the linear-probe results reported in the main evaluation.
+## Data access and reproducibility
 
-## 6. Download and Reproducibility
+The complete dataset and project resources are publicly available:
 
-The complete project dataset and associated resources are available in the public GitHub repository.
-
-| Resource | Location |
+| Resource | Repository location |
 |---|---|
 | Character images | `DATA/corpus/` |
 | Master annotations | `DATA/annotations/labels_master.csv` |
 | Wide annotation table | `DATA/annotations/labels_wide.csv` |
 | Dataset splits | `DATA/annotations/splits.csv` |
-| Full hierarchy | `DATA/annotations/full_library_hierarchy.csv` |
-| Prediction scores | `DATA/scores/predicted_scores_6818_v10.csv` |
+| Full annotation hierarchy | `DATA/annotations/full_library_hierarchy.csv` |
+| Library-wide prediction scores | `DATA/scores/predicted_scores_6818_v10.csv` |
 | Evaluation results | `DATA/results/` |
 | Derived features | `DATA/derived/` |
 | Evaluation scripts | `CODE/code/` |
-| Character browser | `demo/index.html` |
+| Character browser source | `demo/` |
 
-The repository includes all 6,818 corpus images used in this project, not only the 1,312 human-annotated characters.
+The repository includes all 6,818 corpus images, not only the 1,312 human-annotated characters.
 
 ### Reproducing the main evaluation
 
-Install the required packages:
+The main evaluation script requires NumPy:
 
 ```bash
-pip install numpy scipy pillow
+pip install numpy
 ```
 
-Linux / macOS:
+**Linux / macOS**
 
 ```bash
 cd CODE
@@ -181,46 +176,41 @@ DERIVED_DIR=../DATA/derived \
 python code/eval_axes.py
 ```
 
-Windows PowerShell:
+**Windows PowerShell**
 
 ```powershell
 cd CODE
-$env:DATA_DIR="..\DATA\annotations"
-$env:DERIVED_DIR="..\DATA\derived"
+$env:DATA_DIR = "..\DATA\annotations"
+$env:DERIVED_DIR = "..\DATA\derived"
 python code\eval_axes.py
 ```
 
-The script generates `eval_axes.csv` in the annotation directory. Its results correspond to the released evaluation table in `DATA/results/eval_axes.csv`.
+The script writes `eval_axes.csv` to the directory specified by `DATA_DIR`. Its rows and rounded values can be compared with the released result at `DATA/results/eval_axes.csv`.
 
-For file-integrity verification, run the following command from the repository root:
+To verify file integrity from the repository root, run:
 
 ```bash
 sha256sum -c CHECKSUMS.sha256
 ```
 
-## 7. Licensing and Ethics
+## Licensing and responsible use
 
-The resource uses separate licences for data and software:
+The project uses separate licences for data and software:
 
-- **Original HCSU images:** CC BY-NC 4.0, subject to the upstream licence terms.
+- **Original HCSU images:** CC BY-NC 4.0, subject to the upstream attribution and non-commercial terms.
 - **Project annotations and derived materials:** CC BY-NC 4.0.
 - **Source code:** MIT License.
 
-The non-commercial restriction applies to materials released under CC BY-NC 4.0. Commercial use requires permission from the relevant rights holders.
+The image corpus remains subject to the HCSU licence. Commercial use of materials covered by CC BY-NC 4.0 requires permission from the relevant rights holders or an appropriately licensed alternative.
 
-The corpus consists of historical calligraphy works and does not involve experimental human-subject data. Its composition inherits the source corpus's bias toward canonical literati calligraphy, particularly pre-modern male calligraphers.
+The corpus consists of historical calligraphy works; no experimental participant dataset is included. The resource nevertheless contains annotations produced by human readers. Its coverage inherits the source corpus's emphasis on canonical literati calligraphy and pre-modern male calligraphers. The dataset should not be used to attribute historical works to individual calligraphers or to generate forgeries.
 
-The resource is not intended for attributing historical works to individual calligraphers or generating forgeries.
+For details, see the [Datasheet](../DOCUMENTATION/DATASHEET.md), [Codebook](../DOCUMENTATION/CODEBOOK.md), [Data Index](../DOCUMENTATION/DATA_INDEX.md), and [License Information](../DOCUMENTATION/LICENSE.md).
 
-For further details, consult the [Datasheet](../DOCUMENTATION/DATASHEET.md), [Codebook](../DOCUMENTATION/CODEBOOK.md), and [License Information](../DOCUMENTATION/LICENSE.md).
+## Citation and project links
 
-## 8. Citation and Access
-
-**GitHub repository:** https://github.com/Fangli-Ying/CalligraphyBench
+**GitHub:** [Fangli-Ying/CalligraphyBench](https://github.com/Fangli-Ying/CalligraphyBench)
 
 **Zenodo concept DOI:** [10.5281/zenodo.25406429](https://doi.org/10.5281/zenodo.25406429)
 
-The concept DOI resolves to the latest published Zenodo version. For citation of a specific release, use its version-specific DOI.
-
-The formal conference proceedings citation and ACM DOI should be added once publication details are officially available.
-
+The concept DOI resolves to the latest published Zenodo version. Use the version-specific DOI when citing a particular release. Add the formal conference proceedings citation and ACM DOI only when those publication details are officially available.
